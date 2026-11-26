@@ -340,40 +340,13 @@
       "mode": "subagent",
       "model": "9router/fastcode"
     },
-    "ctf": {
-      "description": "CTF all-rounder — classify, pick one skill from ~/.agents/skills/cybersecurity/, generate Kali-ready command (flag hunter)",
-      "color": "#FF3B30",
-      "mode": "primary",
-      "model": "9router/deepreasoning",
-      "prompt": "{file:prompts/agents/ctf.txt}"
-    },
-    "pentest": {
-      "description": "Pentest operator — Recon→Enum→Exploit→Verify→Report (scoped, authorized). Uses cybersecurity skills on-demand.",
-      "color": "#FF9500",
-      "mode": "primary",
-      "model": "9router/deepreasoning",
-      "prompt": "{file:prompts/agents/pentest.txt}"
-    },
-    "researcher": {
-      "description": "Security researcher — deep analysis, read-only, cites sources. No live exploitation without explicit user go.",
-      "color": "#5AC8FA",
-      "mode": "primary",
-      "model": "9router/deepreasoning",
-      "prompt": "{file:prompts/agents/researcher.txt}"
-    }
   },
   "instructions": [
     "AGENTS.md",
     "instructions/INSTRUCTIONS.md",
     "instructions/NO-SLOP.md",
     "skills/tdd-workflow/SKILL.md",
-    "skills/security-review/SKILL.md",
-    "skills/coding-standards/SKILL.md",
-    "skills/frontend-patterns/SKILL.md",
-    "skills/backend-patterns/SKILL.md",
-    "skills/e2e-testing/SKILL.md",
-    "skills/verification-loop/SKILL.md",
-    "skills/api-design/SKILL.md"
+    "skills/security-review/SKILL.md"
   ],
   "command": {
     "plan": {
@@ -510,9 +483,6 @@
     }
   },
   "skills": {
-    "paths": [
-      "node_modules/ecc-universal/skills",
-      "C:\\Users\\Lenovo\\.agents\\skills"
-    ]
+    "paths": []
   }
 }

@@ -214,5 +214,5 @@ Aturan:
 
 ## Cybersecurity Skills (On-Demand)
 
-188 skill di `~/.agents/skills/cybersecurity/` — auto-discovered via `skills.paths`, dipanggil `skill://<nama>` oleh `pentest`/`security-review`/`researcher` saat relevan. Katalog: `docs/cybersecurity-catalog.md` (on-demand).
+188 skill di `~/.agents/skills/cybersecurity/` — tidak di-index otomatis (hemat token); dibaca on-demand via `Read` saat relevan. Katalog: `docs/cybersecurity-catalog.md` (on-demand).
 Batasan: authorized lab/engagement saja; operasi destruktif = Tier 0 — wajib approval.

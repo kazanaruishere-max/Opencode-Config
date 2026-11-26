@@ -5,7 +5,7 @@ Backup & restore kit untuk setup [opencode](https://opencode.ai) saya — charte
 ## Struktur
 
 ```
-├── opencode.json                 # config inti (tanpa mcp/provider) — 4 mode warna, 32 agents
+├── opencode.json                 # config inti (tanpa mcp/provider) — 2 mode warna, 30 agents
 ├── AGENTS.md                     # Expert Operating Charter + Blok Accountability (WAJIB, 218 lines)
 ├── instructions/                 # always-on (INSTRUCTIONS, BROWSER-TOOLS, PUTERJS, NO-SLOP — anti-detection + code-quality)
 ├── commands/                     # slash commands (/plan, /tdd, /verify, /code-review, /security, ...)
@@ -29,18 +29,22 @@ Backup & restore kit untuk setup [opencode](https://opencode.ai) saya — charte
    git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills ~/.agents/skills/cybersecurity
    ```
    lalu copy isi `skills-custom/ctf/` ke dalamnya.
-4. Restart opencode → tekan `@` untuk ganti mode (build/plan/pentest/researcher) — warna Tab membedakan. Cek `opencode mcp list` dan `/models`. Mode `ctf` sudah **dicabut dari config aktif** (hemat token); pulihkan via **[docs/ctf-mode-restore.md](docs/ctf-mode-restore.md)**.
+4. Restart opencode → tekan `@` untuk ganti mode (build/plan) — warna Tab membedakan. Cek `opencode mcp list` dan `/models`. Mode `ctf`, `pentest`, `researcher` sudah **dicabut dari config aktif** (hemat token); aset prompt tetap ada di `prompts/agents/`.
 
-### Mode 4-Way (warna Tab)
+### Token diet (default sekarang)
+
+- `skills.paths: []` — 813 skill tidak di-index otomatis; 27 skill inti di `skills/` tetap auto-discover. Skill lain dibaca on-demand via `Read`.
+- `instructions` — 5 file (~14k token): `AGENTS.md`, `INSTRUCTIONS.md`, `NO-SLOP.md`, `tdd-workflow`, `security-review`. Aturan TDD & security tetap always-on.
+- MCP ON: `context7` + `codegraph`. `filesystem` (redundan dengan tool native) dan `headroom` (0 pemakaian) dimatikan.
+
+### Mode (warna Tab)
 
 | Mode | Warna | Model | Use |
 |---|---|---|---|
 | `plan` | #AF52DE ungu | `9router/fastcode` | Arsitektur & planning |
 | `build` | #34C759 hijau | `9router/deepreasoning` | Dev harian (default) |
-| `pentest` | #FF9500 oranye | `9router/deepreasoning` | Recon→Report (scoped) |
-| `researcher` | #5AC8FA biru | `9router/deepreasoning` | Analisis read-only |
 
-> `ctf` (#FF3B30) — arsip, tidak dimuat ke context. Snapshot: tag `ctf-mode-v1`.
+> `ctf` (#FF3B30), `pentest` (#FF9500), `researcher` (#5AC8FA) — arsip, tidak dimuat ke context. Aset prompt tetap di `prompts/agents/`; snapshot CTF: tag `ctf-mode-v1` + [docs/ctf-mode-restore.md](docs/ctf-mode-restore.md).
 
 ### WSL Kali Native (otak Windows → tangan Kali)
 
@@ -87,13 +91,13 @@ Checklist: (1) `provider` ada & id persis `9router` (bukan `openai`), (2) `npm` 
 |---|---|
 | `context7` | Dokumentasi library/framework up-to-date (remote, streamable HTTP `https://mcp.context7.com/mcp`) — **ON** |
 | `codegraph` | Code knowledge graph pre-index (Rust kernel, auto-sync watcher, `codegraph serve --mcp`) — pengganti graphify — **ON** |
-| `filesystem` | Akses file terbatas direktori proyek — **ON** |
-| `headroom` | Kompresi/ringkas konteks (`headroom.EXE mcp serve`) — **ON**, `headroom compress` tiap 25-30 turn |
+| `filesystem` | Akses file terbatas direktori proyek — **OFF default** (redundan dengan tool native `read/write/edit/glob/grep`) |
+| `headroom` | Kompresi/ringkas konteks (`headroom.EXE mcp serve`) — **OFF default** (0 pemakaian; ON manual bila sesi sangat panjang) |
 | `camofox-browser` | Browser anti-detect untuk scraping/web berbot-detection — **OFF default, ON manual** (`enabled:false`) |
 | `github` | GitHub API (PR, issue, repo) — **OFF default** (hemat token, docs warning "adds a lot") |
 | `memory` | Knowledge graph memori jangka panjang — **OFF default** |
 
-> Default hemat: 4 ON + 3 OFF. ON manual: ubah `enabled:false`→`true` + restart opencode. Dihapus: `graphify` + `serena` (diganti `codegraph`), `framer`, `tradingview` (niche), `playwright` + `chrome-devtools` (overlap — cukup `camofox-browser`).
+> Default hemat: 2 ON + 5 OFF. ON manual: ubah `enabled:false`→`true` + restart opencode. Dihapus: `graphify` + `serena` (diganti `codegraph`), `framer`, `tradingview` (niche), `playwright` + `chrome-devtools` (overlap — cukup `camofox-browser`).
 >
 > Reinstall `serena` bila butuh edit/navigasi live via LSP (1 blok JSON di `mcp`):
 > ```json
